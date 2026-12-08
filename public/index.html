@@ -509,7 +509,7 @@ $('gets').onclick = e => { const c = e.target.closest('.get'); if (c) c.classLis
 // ---- anonymous visitor stats (one ping per step per visit; no personal info) ----
 const rdvSid = (() => { try { let x = sessionStorage.getItem('rdvSid'); if (!x) { x = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); sessionStorage.setItem('rdvSid', x); } return x; } catch (e) { return Math.random().toString(36).slice(2, 14); } })();
 const rdvSrc = (() => { try { let x = sessionStorage.getItem('rdvSrc') || ''; if (!x) { const u = new URLSearchParams(location.search), raw = ((u.get('utm_source') || '') + ' ' + (u.get('fbclid') ? 'facebook' : '') + ' ' + document.referrer).toLowerCase();
-  x = /insta|\big\b/.test(raw) ? 'instagram' : /tiktok/.test(raw) ? 'tiktok' : /facebook|\bfb\b|meta/.test(raw) ? 'facebook' : /google/.test(raw) ? 'google' : /youtube|youtu\.be/.test(raw) ? 'youtube' : raw.trim() ? 'other' : 'direct';
+  x = (u.get('utm_medium') || '').toLowerCase() === 'paid' && /meta|facebook|\bfb\b|insta|\big\b/.test((u.get('utm_source') || '').toLowerCase()) ? 'meta_ads' : /insta|\big\b/.test(raw) ? 'instagram' : /tiktok/.test(raw) ? 'tiktok' : /facebook|\bfb\b|meta/.test(raw) ? 'facebook' : /google/.test(raw) ? 'google' : /youtube|youtu\.be/.test(raw) ? 'youtube' : raw.trim() ? 'other' : 'direct';
   sessionStorage.setItem('rdvSrc', x); } return x; } catch (e) { return 'direct'; } })();
 const seenSteps = new Set();
 function rdvTrack(s, extra) { if (seenSteps.has(s)) return; seenSteps.add(s);

@@ -164,7 +164,7 @@ async function handleBook(request, env, ctx) {
   </div>`;
 
   // Keep the lead first, so it is never lost even if an email fails
-  const SRC = { instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', google: 'Google', youtube: 'YouTube', direct: 'Direct', other: 'Autre site' };
+  const SRC = { meta_ads: 'Pub Meta', instagram: 'Instagram', tiktok: 'TikTok', facebook: 'Facebook', google: 'Google', youtube: 'YouTube', direct: 'Direct', other: 'Autre site' };
   const leadRow = { name, phone: phonePretty, email, procedure, mode, preview: clip(b.preview, 80) || 'Non', src: SRC[b.src] || 'Direct', lang: en ? 'Anglais' : 'Français' };
   try { await saveLead(env, { call_when: when, ...leadRow }); } catch (e) { console.log('saveLead error', e && e.message); }
   const job = pushSheet(env, { type: 'lead', when, ...leadRow }); // Google Sheet (Rendez-vous tab)

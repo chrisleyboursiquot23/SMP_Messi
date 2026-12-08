@@ -5,7 +5,7 @@ const todayMtl = () => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'n
 const addDays = (day, n) => { const d = new Date(day + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
 export const STEPS = ['landing', 'preview', 'photo', 'generated', 'limit', 'form', 'formstart', 'done', 'booksy'];
-const SRCS = ['instagram', 'tiktok', 'facebook', 'google', 'youtube', 'direct', 'other'];
+const SRCS = ['meta_ads', 'instagram', 'tiktok', 'facebook', 'google', 'youtube', 'direct', 'other'];
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
 
 let ready = false;

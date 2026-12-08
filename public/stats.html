@@ -81,7 +81,7 @@
 const $ = id => document.getElementById(id);
 const LABELS = { landing:'Visite du site', preview:"Section de l'aperçu vue", photo:'Photo téléversée', generated:'Aperçu généré', form:'Formulaire de rendez-vous vu', formstart:'Formulaire commencé', done:'Rendez-vous demandé' };
 const ORDER = Object.keys(LABELS);
-const SRC = { instagram:'Instagram', tiktok:'TikTok', facebook:'Facebook', google:'Google', youtube:'YouTube', direct:'Direct', other:'Autre site' };
+const SRC = { meta_ads:'Pub Meta (payée)', instagram:'Instagram', tiktok:'TikTok', facebook:'Facebook', google:'Google', youtube:'YouTube', direct:'Direct', other:'Autre site' };
 const HEARD = { hairline:'Hairline (golfes)', crown:'Couronne', temples:'Tempes', full:'Toute la tête', density:'Densité', correction:'Retouche / correction', unsure:'Pas encore décidé', '':'—' };
 const pct = (a,b) => b ? Math.round(a/b*100) : 0;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
